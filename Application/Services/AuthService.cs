@@ -25,7 +25,8 @@ namespace Application.Services
 
         public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
         {
-            var  user = await _userManager.FindByEmailAsync(dto.Email);
+            //Find User by Email
+            var user = await _userManager.FindByEmailAsync(dto.Email);
             if (user is null)
                 throw NotFoundException.ForUser<ApplicationUser>(dto.Email);
             if (!await _userManager.CheckPasswordAsync(user,dto.Password))
